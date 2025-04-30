@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Aliens</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>Aliens</h1>
+      <input type="text" v-model="newLocation" placeholder="location" />
+      <input type="number" v-model="newLifeformCount" placeholder="how many" />
+      <input
+        type="number"
+        v-model="newLifeformHeight"
+        placeholder="Height in inches"
+      />
+      <input
+        type="number"
+        v-model="newObjectLength"
+        placeholder="Length in inches"
+      />
+      <input
+        type="text"
+        v-model="newObjectShape"
+        placeholder="Shape of creature"
+      />
+      <button v-on:click="addSighting">Add Sighting</button>
+      <ol>
+        <li v-for="sighting in sightings">
+          <h2>Location:{{sighting.location}}</h2>
+          <p>Lifeforms: {{sighting.lifeformCount}} of them</p>
+          <p>Lifeform's Height: {{sighting.lifeformHeight}} inches</p>
+          <p>ObjectLength: {{sighting.objectLength}} inches</p>
+          <p>The creature looks like: {{sighting.objectShape}}</p>
+        </li>
+      </ol>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
